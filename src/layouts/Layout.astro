@@ -51,8 +51,9 @@ const preview = new URL('/img/preview.jpg', Astro.site);
     {/* On desktop the header and a page's first section fill the window together. */}
     <div class:list={['flex flex-col', Astro.slots.has('hero') && 'min-[700px]:min-h-[max(504px,min(100svh,100vw))]']}>
       <header class="gutter flex flex-wrap justify-between gap-x-6 py-2.5">
-        <a href="/" class="flex min-h-[44px] items-center font-display text-[23px]">Nathan Zumbusch</a>
-        <nav aria-label="Main" class="flex gap-5 font-semibold sm:gap-6">
+        {/* The home page shows the name as its headline instead. */}
+        {path !== '/' && <a href="/" class="flex min-h-[44px] items-center font-display text-[23px]">Nathan Zumbusch</a>}
+        <nav aria-label="Main" class="ml-auto flex gap-5 font-semibold sm:gap-6">
           {
             links.map(({ label, href }) => (
               <a
