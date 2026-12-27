@@ -10,7 +10,7 @@ const lines = [0, 13, 26, 39, 52];
 const half = 6.5;
 
 const meet = x(together.at);
-const meetStem = meet - 9;
+const meetStem = meet - 7;
 
 const voices = [
   { ...music, staff: top, up: true, bracket: 176, hook: -14, nameY: music.name.length > 1 ? 22 : 33 },
@@ -60,7 +60,8 @@ const label =
           {events.map(({ at, step, title, detail }) => {
             const cx = x(at);
             const cy = staff + step * half;
-            const stem = up ? cx + 8 : cx - 8;
+            // Close enough to the middle that the square end stays inside the tilted note head.
+            const stem = up ? cx + 7 : cx - 7;
             const end = up ? staff - 30 : staff + 82;
             const textY = up ? end - 26 : end + 18;
             return (
