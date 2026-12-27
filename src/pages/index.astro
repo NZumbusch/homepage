@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Score from '../components/Score.astro';
+import Studies from '../components/Studies.astro';
 import Work from '../components/Work.astro';
 import { getWork } from '../data/posts';
 import portrait from '../assets/portrait-profile.jpg';
@@ -21,10 +22,7 @@ const hasWork = (await getWork()).length > 0;
         Zumbusch
       </h1>
       <div class="flex flex-col gap-6">
-        <p class="max-w-[32em] text-[clamp(18px,1.6vw,21px)]">
-          Computer science student in Konstanz<br />
-          Classical music student in Lucerne
-        </p>
+        <Studies />
         <div class="flex flex-wrap gap-3">
           <a href="/cv-nathan-zumbusch-english.pdf" class="button-solid">Download CV</a>
           {hasWork && <a href="#work" class="button-line">See my work</a>}
