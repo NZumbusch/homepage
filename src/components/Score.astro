@@ -10,7 +10,10 @@ const lines = [0, 13, 26, 39, 52];
 const half = 6.5;
 
 const meet = x(together.at);
-const meetStem = meet - 7;
+// A stem starts at the outermost point of its tilted note head and is flush with it there,
+// so its square end does not show. The head of the shared note is slightly larger.
+const meetStem = meet - 7.7; // 9.2 to the edge of the head, minus half the stem
+const meetDrop = 1.6; // that point lies a little below the middle
 
 const voices = [
   { ...music, staff: top, up: true, bracket: 176, hook: -14, nameY: music.name.length > 1 ? 22 : 33 },
@@ -60,13 +63,13 @@ const label =
           {events.map(({ at, step, title, detail }) => {
             const cx = x(at);
             const cy = staff + step * half;
-            // Close enough to the middle that the square end stays inside the tilted note head.
-            const stem = up ? cx + 7 : cx - 7;
+            const stem = up ? cx + 7.7 : cx - 7.7;
+            const start = up ? cy - 1.5 : cy + 1.5;
             const end = up ? staff - 30 : staff + 82;
             const textY = up ? end - 26 : end + 18;
             return (
               <g>
-                <path d={`M${stem} ${cy} V${end}`} class="stroke-ink" stroke-width="2" />
+                <path d={`M${stem} ${start} V${end}`} class="stroke-ink" stroke-width="2" />
                 <ellipse cx={cx} cy={cy} rx="9" ry="6.3" transform={`rotate(-20 ${cx} ${cy})`} />
                 <text x={stem - 1} y={textY} font-weight="600">{title}</text>
                 <text x={stem - 1} y={textY + 18}>{detail}</text>
@@ -81,7 +84,7 @@ const label =
     <path d={bassClef} transform={`translate(160 ${bottom + 46})`}></path>
 
     <g class="fill-accent">
-      <path d={`M${meetStem} ${top + together.upperStep * half} V${bottom + 82}`} class="stroke-accent" stroke-width="3"></path>
+      <path d={`M${meetStem} ${top + together.upperStep * half + meetDrop} V${bottom + 82}`} class="stroke-accent" stroke-width="3"></path>
       {
         [top + together.upperStep * half, bottom + together.lowerStep * half].map((cy) => (
           <ellipse cx={meet} cy={cy} rx="9.5" ry="6.6" transform={`rotate(-20 ${meet} ${cy})`} />
