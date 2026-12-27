@@ -84,8 +84,8 @@ const label =
     <path d={trebleClef} transform={`translate(160 ${top + 49})`}></path>
     <path d={bassClef} transform={`translate(160 ${bottom + 46})`}></path>
 
-    <g class="fill-accent">
-      <path d={`M${meetStem} ${top + together.upperStep * half + meetDrop} V${bottom + 82}`} class="stroke-accent" stroke-width="3"></path>
+    <g>
+      <path d={`M${meetStem} ${top + together.upperStep * half + meetDrop} V${bottom + 82}`} class="stroke-ink" stroke-width="3"></path>
       {
         [top + together.upperStep * half, bottom + together.lowerStep * half].map((cy) => (
           <ellipse cx={meet} cy={cy} rx="9.5" ry="6.6" transform={`rotate(-20 ${meet} ${cy})`} />
