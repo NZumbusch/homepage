@@ -6,19 +6,24 @@ import { videos } from '../data/videos';
 <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-x-8 gap-y-10">
   {
     videos.map((video, i) => (
-      <div class:list={['flex flex-col gap-3.5', i === 0 && 'col-span-full']}>
+      <div class:list={['group flex flex-col gap-3.5', i === 0 && 'col-span-full']}>
         <div class:list={['relative overflow-hidden bg-ink', i === 0 ? 'aspect-video sm:aspect-[2/1]' : 'aspect-video']} data-frame={video.youtubeId}>
           <Image src={video.poster} alt="" width={i === 0 ? 1400 : 854} class="h-full w-full object-cover" />
+          {/* The play button. The player, once loaded, covers it. */}
+          <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} tabindex="-1" aria-hidden="true" class="absolute inset-0 flex items-center justify-center">
+            <span class:list={['flex items-center justify-center rounded-full bg-paper/90 text-ink transition-colors group-hover:bg-accent group-hover:text-paper', i === 0 ? 'size-16' : 'size-12']}>
+              <svg viewBox="0 0 18 18" class:list={['fill-current', i === 0 ? 'size-6' : 'size-[18px]']}>
+                <path d="M5 3 L15 9 L5 15 Z" />
+              </svg>
+            </span>
+          </a>
         </div>
         <a
           href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
           data-video={video.youtubeId}
           data-title={video.title}
-          class="group flex items-baseline gap-3"
+          class="block"
         >
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" class="flex-none fill-current group-hover:fill-accent">
-            <path d="M4 2 L16 9 L4 16 Z" />
-          </svg>
           <span>
             <span class:list={['font-display leading-[1.15] group-hover:underline', i === 0 ? 'text-[clamp(26px,3vw,40px)]' : 'text-[23px]']}>
               {video.title}
@@ -100,8 +105,11 @@ import { videos } from '../data/videos';
       request(link);
     });
     const frame = document.querySelector<HTMLElement>(`[data-frame="${link.dataset.video}"]`)!;
-    frame.style.cursor = 'pointer';
-    frame.addEventListener('click', () => request(link));
+    frame.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      request(link);
+    });
   });
 
   const answer = (yes: boolean) => {

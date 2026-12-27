@@ -14,7 +14,7 @@ export type Video = {
 
 // The first video is shown large.
 export const videos: Video[] = [
-  { youtubeId: 'nUNbQcQ8lYE', title: 'Les Trois Mousquetaires', composer: 'Maxime Aulio', note: 'With the Bläserphilharmonie Rhein-Main, Hanau, 2026', poster: aulio },
+  { youtubeId: 'nUNbQcQ8lYE', title: 'Les Trois Mousquetaires', composer: 'Maxine Aulio', note: 'With the Bläserphilharmonie Rhein-Main, Hanau, 2026', poster: aulio },
   { youtubeId: 'CrJagcW42TM', title: 'O Magnum Mysterium', composer: 'Morten Lauridsen', note: 'Live in Waldkirch, 2026', poster: magnum },
   { youtubeId: 'UIjT4GMaZvg', title: 'Overture from The Marriage of Figaro', composer: 'Wolfgang Amadeus Mozart', note: 'Amabile Brass', poster: figaro },
   { youtubeId: 'YoEWI7BqwXM', title: 'Trombone Quartet', composer: 'Derek Bourgeois', note: 'Amabile Brass', poster: bourgeois },
