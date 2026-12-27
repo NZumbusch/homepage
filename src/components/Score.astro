@@ -101,12 +101,14 @@ const label =
   <div data-fade="right" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-linear-to-l from-paper to-transparent opacity-0 transition-opacity"></div>
 </div>
 
-{/* Shown only when the score is wider than the screen. The note head marks the position. */}
-<div id="score-hint" aria-hidden="true" class="mt-4 flex items-center gap-4 [&[hidden]]:hidden" hidden>
-  <div class="relative h-px grow bg-ink">
-    <span data-note class="absolute -top-[5px] h-[11px] w-4 -rotate-20 rounded-[50%] bg-accent"></span>
+{/* Shown only when the score is wider than the screen. It replaces the scroll bar: the note head marks the position. */}
+<div id="score-hint" aria-hidden="true" class="relative mt-1 [&[hidden]]:hidden" hidden>
+  <div data-track class="flex h-8 cursor-pointer touch-none items-center">
+    <div class="relative h-px w-full bg-ink">
+      <span data-note class="absolute -top-[5px] h-[11px] w-4 -rotate-20 rounded-[50%] bg-accent"></span>
+    </div>
   </div>
-  <span data-swipe class="font-semibold transition-opacity">Swipe <span class="arrow inline-block">&rarr;</span></span>
+  <span data-swipe class="absolute right-0 top-full font-semibold transition-opacity">Swipe <span class="arrow inline-block">&rarr;</span></span>
 </div>
 
 <style>
@@ -132,6 +134,7 @@ const label =
   const hint = document.querySelector<HTMLElement>('#score-hint')!;
   const note = hint.querySelector<HTMLElement>('[data-note]')!;
   const swipe = hint.querySelector<HTMLElement>('[data-swipe]')!;
+  const track = hint.querySelector<HTMLElement>('[data-track]')!;
   const [left, right] = ['left', 'right'].map((side) => document.querySelector<HTMLElement>(`[data-fade="${side}"]`)!);
 
   const update = () => {
@@ -146,6 +149,24 @@ const label =
   };
   score.addEventListener('scroll', update, { passive: true });
   new ResizeObserver(update).observe(score);
+
+  // With this script running, the line below stands in for the scroll bar.
+  score.style.scrollbarWidth = 'none';
+
+  // Tapping or dragging the line moves the score.
+  const seek = (event: PointerEvent) => {
+    const box = track.getBoundingClientRect();
+    const progress = (event.clientX - box.left - 8) / (box.width - 16);
+    score.scrollLeft = progress * (score.scrollWidth - score.clientWidth);
+  };
+  track.addEventListener('pointerdown', (event) => {
+    touched = true;
+    track.setPointerCapture(event.pointerId);
+    seek(event);
+  });
+  track.addEventListener('pointermove', (event) => {
+    if (track.hasPointerCapture(event.pointerId)) seek(event);
+  });
 
   // Once, when the score comes into view: move it a little and back.
   let touched = false;
