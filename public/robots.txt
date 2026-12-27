@@ -1,14 +1,9 @@
 User-agent: *
 Allow: /
 
-# Block AI crawlers from scraping content for LLM training
+# Block training data collectors and scrapers.
+# Assistants that fetch a page because a person asked, and AI search, stay allowed.
 User-agent: GPTBot
-Disallow: /
-
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: Google-Extended
 Disallow: /
 
 User-agent: CCBot
@@ -30,6 +25,18 @@ User-agent: diffbot
 Disallow: /
 
 User-agent: Bytespider
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Amazonbot
 Disallow: /
 
 Sitemap: https://nathanzumbusch.de/sitemap-index.xml
