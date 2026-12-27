@@ -1,0 +1,82 @@
+---
+import { getWork, hasPage, paragraphs } from '../data/posts';
+
+const perPage = 3;
+const work = await getWork();
+const pages = Math.ceil(work.length / perPage);
+---
+
+<section id="work" class="section">
+  <div class="flex flex-wrap gap-x-[5vw] gap-y-6">
+    <h2 class="heading min-w-0 grow-[2] basis-80">Computer science</h2>
+    <div class="flex min-w-0 grow-[3] basis-[340px] flex-col items-start gap-5">
+      <p class="max-w-[40em]">
+        I study computer science in Konstanz, focusing on data science, algorithm engineering and computational
+        musicology. In summer 2026 I was a research intern at EPFL's Digital and Cognitive Musicology Lab, where I
+        worked on C++ and Python software for live piano improvisation.
+      </p>
+      <a href="/cv-nathan-zumbusch-english.pdf" class="button-solid">Download CV</a>
+    </div>
+  </div>
+  {/* Entries tagged "work" are listed below the introduction. */}
+  <div class:list={[work.length > 0 && 'mt-12']}>
+    {
+      work.map((post, i) => (
+        <article
+          data-page={Math.floor(i / perPage) + 1}
+          class="flex flex-wrap gap-x-[5vw] gap-y-3 border-t border-ink py-9 [&[hidden]]:hidden"
+        >
+          <h3 class="grow-[2] basis-80 text-balance font-display text-[clamp(28px,3vw,42px)] leading-[1.12] tracking-[-0.01em]">
+            {hasPage(post) ? <a href={`/blog/${post.id}/`} class="hover:underline">{post.data.title}</a> : post.data.title}
+          </h3>
+          <div class="flex min-w-0 grow-[3] basis-[340px] flex-col gap-3">
+            {post.data.role && <p class="font-bold">{post.data.role}</p>}
+            {paragraphs(post.data.summary).map((text) => <p class="max-w-[42em]">{text}</p>)}
+            {hasPage(post) && (
+              <a href={`/blog/${post.id}/`} class="text-link self-start font-semibold" aria-label={`Read more: ${post.data.title}`}>
+                Read more
+              </a>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  {
+    pages > 1 && (
+      <nav id="work-pages" aria-label="Work pages" class="flex gap-4 border-t border-ink pt-4" hidden>
+        {Array.from({ length: pages }, (_, i) => (
+          <button type="button" class="choice min-w-[28px]" data-show={i + 1} aria-label={`Page ${i + 1}`}>
+            {i + 1}
+          </button>
+        ))}
+      </nav>
+    )
+  }
+</section>
+
+<script>
+  // Without JavaScript every entry stays visible.
+  const nav = document.querySelector<HTMLElement>('#work-pages');
+  if (nav) {
+    const entries = document.querySelectorAll<HTMLElement>('#work article');
+    const buttons = nav.querySelectorAll('button');
+
+    const show = (page: string) => {
+      entries.forEach((entry) => (entry.hidden = entry.dataset.page !== page));
+      buttons.forEach((button) => {
+        if (button.dataset.show === page) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        show(button.dataset.show!);
+        document.querySelector('#work')!.scrollIntoView();
+      }),
+    );
+    nav.hidden = false;
+    show('1');
+  }
+</script>

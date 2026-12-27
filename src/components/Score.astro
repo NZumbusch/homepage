@@ -1,0 +1,187 @@
+---
+import { barLines, computerScience, firstYear, music, together } from '../data/score';
+
+const x = (year: number) => 250 + (year - firstYear) * 175;
+const staffStart = 150;
+const staffEnd = 1186;
+const top = 92; // first line of the upper staff
+const bottom = 282; // first line of the lower staff
+const lines = [0, 13, 26, 39, 52];
+const half = 6.5;
+
+const meet = x(together.at);
+// A stem starts at the outermost point of its tilted note head and is flush with it there,
+// so its square end does not show. The head of the shared note is slightly larger.
+const meetStem = meet - 7.7; // 9.2 to the edge of the head, minus half the stem
+const meetDrop = 1.6; // that point lies a little below the middle
+
+const voices = [
+  { ...music, staff: top, up: true, bracket: 176, hook: -14, nameY: music.name.length > 1 ? 22 : 33 },
+  { ...computerScience, staff: bottom, up: false, bracket: 250, hook: 14, nameY: computerScience.name.length > 1 ? 22 : 33 },
+];
+
+const trebleClef =
+  'M16.3 -41.7Q15.6 -44.4 15.1 -47.1Q14.7 -49.8 14.7 -52.6Q14.7 -55.1 15 -57.2Q15.3 -59.4 16 -61.2Q16.6 -63.3 17.7 -65.1Q18.8 -67 20 -68.2Q21.3 -69.4 22.2 -69.4Q23.5 -69.4 25.6 -64.9Q26.7 -62.7 27.2 -60.1Q27.8 -57.5 27.8 -54.5Q27.8 -50.9 26.8 -47.2Q25.8 -43.5 23.9 -40.3Q22 -37.1 19.3 -34.6L21.2 -25.9Q21.9 -26 22.5 -26.1Q23 -26.1 23.2 -26.1Q26.4 -26.1 28.9 -24.3Q31.4 -22.5 32.9 -19.6Q34.4 -16.7 34.4 -13.2Q34.4 -9.2 32.3 -6Q30.3 -2.8 26.2 -1.3Q26.4 -0.4 27.7 6.1Q28 7.6 28.1 8.6Q28.3 9.5 28.3 10.1Q28.4 10.8 28.4 11.7Q28.4 14.3 27.1 16.4Q25.8 18.4 23.7 19.6Q21.5 20.7 18.9 20.7Q16.2 20.7 14.1 19.7Q12 18.7 10.8 16.9Q9.6 15.1 9.6 12.7Q9.6 10.2 11 8.6Q12.4 6.9 14.9 6.9Q17.1 6.9 18.5 8.5Q19.9 10.1 19.9 12.3Q19.9 14.1 18.6 15.5Q17.3 17 15.2 17H14.7Q16 19 18.9 19Q22.5 19 24.5 16.6Q26.6 14.3 26.6 10.7Q26.6 9.8 26.4 8.3Q26.2 6.8 25.6 4.7Q25.1 2.7 24.8 1.3Q24.5 -0.1 24.4 -0.6Q22.7 -0.1 20.3 -0.1Q15.8 -0.1 11.5 -2.7Q7.4 -5.3 5 -9.6Q2.6 -13.8 2.6 -18.8Q2.6 -23.5 4.7 -27.6Q6.9 -31.7 10 -35.1Q13.2 -38.5 16.3 -41.7ZM17.7 -43Q18.9 -43.6 20.3 -45.3Q21.6 -47 22.9 -49.1Q24.1 -51.3 24.9 -53.5Q25.7 -55.7 25.7 -57.5Q25.7 -59.4 25.1 -60.5Q24.5 -61.6 23.1 -61.6Q21.9 -61.6 20.7 -60.4Q19.6 -59.3 18.6 -57.4Q17.7 -55.5 17.2 -53.1Q16.7 -50.8 16.7 -48.4Q16.7 -46.7 17 -45.3Q17.4 -44 17.7 -43ZM25.7 -2.9Q30.8 -5 30.8 -11.8Q30.8 -14 29.7 -15.9Q28.5 -17.7 26.6 -18.8Q24.7 -19.9 22.3 -19.9ZM20.7 -19.7Q19.3 -19.4 18 -18.4Q16.8 -17.4 16 -15.9Q15.3 -14.5 15.3 -12.9Q15.3 -11.6 16 -10.2Q16.6 -8.8 17.6 -8Q18.3 -7.4 19 -7.1Q19.8 -6.7 19.8 -6.4Q19.8 -6.2 19.2 -6.1Q17.3 -6.6 15.7 -7.9Q14.1 -9.2 13.2 -11Q12.3 -12.8 12.3 -14.9Q12.3 -17.2 13.2 -19.2Q14.1 -21.3 15.7 -23Q17.4 -24.6 19.4 -25.5L17.9 -33.3Q11.9 -28.4 9.1 -23.7Q6.2 -19 6.2 -14.4Q6.2 -11 8 -8.1Q9.8 -5.2 12.8 -3.4Q15.9 -1.6 19.8 -1.6Q20.8 -1.6 21.9 -1.8Q22.9 -2 24.1 -2.3Z';
+const bassClef =
+  'M2.6 -6.4Q11.2 -12 15 -15.7Q17.5 -18.1 19.4 -21.2Q21.3 -24.4 22.4 -27.9Q23.6 -31.4 23.6 -34.8Q23.6 -37.9 22.6 -40.2Q21.7 -42.6 19.9 -43.9Q18.1 -45.3 15.7 -45.3Q14.8 -45.3 13.8 -45.1Q12.7 -44.9 11.6 -44.5Q9.4 -43.6 8.2 -42.3Q7 -41 7 -39.8Q7 -39.3 7.4 -39.1Q7.9 -38.9 8.2 -38.9Q8.7 -38.9 9.5 -39.1Q9.9 -39.2 10.2 -39.3Q10.6 -39.3 10.9 -39.3Q12.9 -39.3 14.1 -38.1Q15.4 -37 15.4 -35Q15.4 -33.2 13.8 -31.8Q12.3 -30.5 10.1 -30.5Q7.6 -30.5 5.8 -32.1Q4 -33.7 4 -36.2Q4 -39.3 5.7 -41.7Q7.4 -44.1 10.3 -45.4Q13.3 -46.8 16.8 -46.8Q20.8 -46.8 23.9 -45.1Q27 -43.4 28.9 -40.4Q30.7 -37.4 30.7 -33.6Q30.7 -28.7 28 -24.1Q26.6 -21.8 24.8 -19.7Q23 -17.6 20.2 -15.5Q17.5 -13.3 13.3 -10.8Q9.2 -8.3 3 -5.3ZM35.7 -42.1Q36.9 -42.1 37.8 -41.2Q38.6 -40.4 38.6 -39.2Q38.6 -38 37.8 -37.2Q36.9 -36.4 35.7 -36.4Q34.5 -36.4 33.7 -37.2Q32.9 -38 32.9 -39.2Q32.9 -40.4 33.7 -41.2Q34.5 -42.1 35.7 -42.1ZM35.7 -30.6Q36.9 -30.6 37.8 -29.8Q38.6 -29 38.6 -27.8Q38.6 -26.6 37.8 -25.8Q36.9 -25 35.7 -25Q34.5 -25 33.7 -25.8Q32.9 -26.6 32.9 -27.8Q32.9 -29 33.7 -29.8Q34.5 -30.6 35.7 -30.6Z';
+
+const describe = (voice: typeof music) =>
+  `${voice.name.join(' ')}: ${voice.degree.label}, ${Math.floor(voice.degree.from)} to ${Math.floor(voice.degree.to)}; ` +
+  voice.events.map((e) => `${e.title}, ${e.detail}, ${Math.floor(e.at)}`).join('; ');
+const label =
+  `Timeline drawn as a score with two voices. ${describe(music)}. ${describe(computerScience)}. ` +
+  `Both voices meet at ${together.title}, ${together.detail}, ${Math.floor(together.at)}.`;
+---
+
+<div class="relative">
+<div id="score" tabindex="0" role="group" aria-label="Timeline, scrolls sideways on small screens" class="overflow-x-auto">
+  <svg role="img" aria-label={label} viewBox="0 0 1200 410" class="block w-full min-w-[1000px] fill-ink font-sans text-[15px]">
+    <path d={`M${staffStart} ${top - 6} h-9 V${bottom + 58} h9`} class="fill-none stroke-ink" stroke-width="4"></path>
+    <path d={`M${staffStart} ${top} V${bottom + 52}`} class="stroke-ink"></path>
+    {barLines.map((year) => <text x={x(year)} y="218" text-anchor="middle">{year}</text>)}
+
+    {
+      voices.map(({ name, degree, events, staff, up, bracket, hook, nameY }) => (
+        <g>
+          {name.map((word, i) => (
+            <text x="0" y={staff + nameY + i * 22} font-size="19" font-weight="700">{word}</text>
+          ))}
+          {lines.map((line) => (
+            <path d={`M${staffStart} ${staff + line} H${staffEnd}`} class="stroke-ink" />
+          ))}
+          {[...barLines.map(x), staffEnd - 9].map((at) => (
+            <path d={`M${at} ${staff} v52`} class="stroke-ink" />
+          ))}
+          <path d={`M${staffEnd - 2} ${staff} v52`} class="stroke-ink" stroke-width="5" />
+
+          <text x={x(degree.from)} y={bracket + 5} font-weight="600">{degree.label}</text>
+          <path
+            d={`M${x(degree.from) + degree.labelWidth} ${bracket} H${meetStem - 12} M${meetStem + 12} ${bracket} H${x(degree.to)} v${hook}`}
+            class="fill-none stroke-ink"
+            stroke-width="1.5"
+          />
+
+          {events.map(({ at, step, title, detail }) => {
+            const cx = x(at);
+            const cy = staff + step * half;
+            const stem = up ? cx + 7.7 : cx - 7.7;
+            const start = up ? cy - 1.5 : cy + 1.5;
+            const end = up ? staff - 30 : staff + 82;
+            const textY = up ? end - 26 : end + 18;
+            return (
+              <g>
+                <path d={`M${stem} ${start} V${end}`} class="stroke-ink" stroke-width="2" />
+                <ellipse cx={cx} cy={cy} rx="9" ry="6.3" transform={`rotate(-20 ${cx} ${cy})`} />
+                <text x={stem - 1} y={textY} font-weight="600">{title}</text>
+                <text x={stem - 1} y={textY + 18}>{detail}</text>
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+
+    <path d={trebleClef} transform={`translate(160 ${top + 49})`}></path>
+    <path d={bassClef} transform={`translate(160 ${bottom + 46})`}></path>
+
+    <g>
+      <path d={`M${meetStem} ${top + together.upperStep * half + meetDrop} V${bottom + 82}`} class="stroke-ink" stroke-width="3"></path>
+      {
+        [top + together.upperStep * half, bottom + together.lowerStep * half].map((cy) => (
+          <ellipse cx={meet} cy={cy} rx="9.5" ry="6.6" transform={`rotate(-20 ${meet} ${cy})`} />
+        ))
+      }
+      <text x={meetStem - 1} y={bottom + 100} font-weight="700">{together.title}</text>
+      <text x={meetStem - 1} y={bottom + 118}>{together.detail}</text>
+    </g>
+  </svg>
+</div>
+  {/* Soft edges: there is more of the score on that side. */}
+  <div data-fade="left" aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-14 bg-linear-to-r from-paper-light to-transparent opacity-0 transition-opacity"></div>
+  <div data-fade="right" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-linear-to-l from-paper-light to-transparent opacity-0 transition-opacity"></div>
+</div>
+
+{/* Shown only when the score is wider than the screen. It replaces the scroll bar: the note head marks the position. */}
+<div id="score-hint" aria-hidden="true" class="relative mt-1 [&[hidden]]:hidden" hidden>
+  <div data-track class="flex h-8 cursor-pointer touch-none items-center">
+    <div class="relative h-px w-full bg-ink">
+      <span data-note class="absolute -top-[5px] h-[11px] w-4 -rotate-20 rounded-[50%] bg-accent"></span>
+    </div>
+  </div>
+  <span data-swipe class="absolute right-0 top-full font-semibold transition-opacity">Swipe <span class="arrow inline-block">&rarr;</span></span>
+</div>
+
+<style>
+  .arrow {
+    animation: swipe 1.4s ease-in-out infinite;
+  }
+
+  @keyframes swipe {
+    50% {
+      transform: translateX(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const score = document.querySelector<HTMLElement>('#score')!;
+  const hint = document.querySelector<HTMLElement>('#score-hint')!;
+  const note = hint.querySelector<HTMLElement>('[data-note]')!;
+  const swipe = hint.querySelector<HTMLElement>('[data-swipe]')!;
+  const track = hint.querySelector<HTMLElement>('[data-track]')!;
+  const [left, right] = ['left', 'right'].map((side) => document.querySelector<HTMLElement>(`[data-fade="${side}"]`)!);
+
+  const update = () => {
+    const rest = score.scrollWidth - score.clientWidth;
+    const progress = rest > 0 ? Math.min(score.scrollLeft / rest, 1) : 0;
+    hint.hidden = rest <= 0;
+    left.style.opacity = rest > 0 && score.scrollLeft > 4 ? '1' : '0';
+    right.style.opacity = rest > 0 && score.scrollLeft < rest - 4 ? '1' : '0';
+    note.style.left = `calc(${progress} * (100% - 1rem))`;
+    // The word has done its job once the visitor is well into the score.
+    if (progress > 0.25) swipe.style.opacity = '0';
+  };
+  score.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(score);
+
+  // With this script running, the line below stands in for the scroll bar.
+  score.style.scrollbarWidth = 'none';
+
+  // Tapping or dragging the line moves the score.
+  const seek = (event: PointerEvent) => {
+    const box = track.getBoundingClientRect();
+    const progress = (event.clientX - box.left - 8) / (box.width - 16);
+    score.scrollLeft = progress * (score.scrollWidth - score.clientWidth);
+  };
+  track.addEventListener('pointerdown', (event) => {
+    touched = true;
+    track.setPointerCapture(event.pointerId);
+    seek(event);
+  });
+  track.addEventListener('pointermove', (event) => {
+    if (track.hasPointerCapture(event.pointerId)) seek(event);
+  });
+
+  // Once, when the score comes into view: move it a little and back.
+  let touched = false;
+  ['pointerdown', 'wheel', 'keydown'].forEach((type) =>
+    score.addEventListener(type, () => (touched = true), { passive: true }),
+  );
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (touched || hint.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      score.scrollTo({ left: 90, behavior: 'smooth' });
+      setTimeout(() => !touched && score.scrollTo({ left: 0, behavior: 'smooth' }), 700);
+    },
+    { threshold: 0.6 },
+  );
+  observer.observe(score);
+</script>
