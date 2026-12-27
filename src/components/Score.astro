@@ -33,7 +33,8 @@ const label =
   `Both voices meet at ${together.title}, ${together.detail}, ${Math.floor(together.at)}.`;
 ---
 
-<div tabindex="0" role="group" aria-label="Timeline, scrolls sideways on small screens" class="overflow-x-auto">
+<div class="relative">
+<div id="score" tabindex="0" role="group" aria-label="Timeline, scrolls sideways on small screens" class="overflow-x-auto">
   <svg role="img" aria-label={label} viewBox="0 0 1200 410" class="block w-full min-w-[1000px] fill-ink font-sans text-[15px]">
     <path d={`M${staffStart} ${top - 6} h-9 V${bottom + 58} h9`} class="fill-none stroke-ink" stroke-width="4"></path>
     <path d={`M${staffStart} ${top} V${bottom + 52}`} class="stroke-ink"></path>
@@ -95,3 +96,71 @@ const label =
     </g>
   </svg>
 </div>
+  {/* Soft edges: there is more of the score on that side. */}
+  <div data-fade="left" aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-14 bg-linear-to-r from-paper to-transparent opacity-0 transition-opacity"></div>
+  <div data-fade="right" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-linear-to-l from-paper to-transparent opacity-0 transition-opacity"></div>
+</div>
+
+{/* Shown only when the score is wider than the screen. The note head marks the position. */}
+<div id="score-hint" aria-hidden="true" class="mt-4 flex items-center gap-4 [&[hidden]]:hidden" hidden>
+  <div class="relative h-px grow bg-ink">
+    <span data-note class="absolute -top-[5px] h-[11px] w-4 -rotate-20 rounded-[50%] bg-accent"></span>
+  </div>
+  <span data-swipe class="font-semibold transition-opacity">Swipe <span class="arrow inline-block">&rarr;</span></span>
+</div>
+
+<style>
+  .arrow {
+    animation: swipe 1.4s ease-in-out infinite;
+  }
+
+  @keyframes swipe {
+    50% {
+      transform: translateX(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const score = document.querySelector<HTMLElement>('#score')!;
+  const hint = document.querySelector<HTMLElement>('#score-hint')!;
+  const note = hint.querySelector<HTMLElement>('[data-note]')!;
+  const swipe = hint.querySelector<HTMLElement>('[data-swipe]')!;
+  const [left, right] = ['left', 'right'].map((side) => document.querySelector<HTMLElement>(`[data-fade="${side}"]`)!);
+
+  const update = () => {
+    const rest = score.scrollWidth - score.clientWidth;
+    const progress = rest > 0 ? Math.min(score.scrollLeft / rest, 1) : 0;
+    hint.hidden = rest <= 0;
+    left.style.opacity = rest > 0 && score.scrollLeft > 4 ? '1' : '0';
+    right.style.opacity = rest > 0 && score.scrollLeft < rest - 4 ? '1' : '0';
+    note.style.left = `calc(${progress} * (100% - 1rem))`;
+    // The word has done its job once the visitor is well into the score.
+    if (progress > 0.25) swipe.style.opacity = '0';
+  };
+  score.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(score);
+
+  // Once, when the score comes into view: move it a little and back.
+  let touched = false;
+  ['pointerdown', 'wheel', 'keydown'].forEach((type) =>
+    score.addEventListener(type, () => (touched = true), { passive: true }),
+  );
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (touched || hint.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      score.scrollTo({ left: 90, behavior: 'smooth' });
+      setTimeout(() => !touched && score.scrollTo({ left: 0, behavior: 'smooth' }), 700);
+    },
+    { threshold: 0.6 },
+  );
+  observer.observe(score);
+</script>
