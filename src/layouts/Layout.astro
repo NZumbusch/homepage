@@ -16,7 +16,7 @@ const {
 
 const path = Astro.url.pathname;
 const hasPosts = (await getPosts()).length > 0;
-// Without entries the Work section only points to the CV, which has its own link here.
+// No Work section without entries, so no link to it either.
 const hasWork = (await getWork()).length > 0;
 const links = [
   ...(hasWork ? [{ label: 'Work', href: '/#work' }] : []),

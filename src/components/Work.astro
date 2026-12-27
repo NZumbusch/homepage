@@ -6,9 +6,9 @@ const work = await getWork();
 const pages = Math.ceil(work.length / perPage);
 ---
 
-{/* Without entries the section points to the CV instead. */}
+{/* No entries, no section. */}
 {
-  work.length > 0 ? (
+  work.length > 0 && (
     <section id="work" class="section bg-paper-light">
       <h2 class="heading mb-9">Work</h2>
       <div>
@@ -45,12 +45,6 @@ const pages = Math.ceil(work.length / perPage);
           </nav>
         )
       }
-    </section>
-  ) : (
-    <section id="work" class="section flex flex-col items-start gap-5 bg-paper-light">
-      <h2 class="heading">Work</h2>
-      <p>You'll find my internships, studies and projects in my CV.</p>
-      <a href="/cv-nathan-zumbusch-english.pdf" class="button-solid">Download CV</a>
     </section>
   )
 }
