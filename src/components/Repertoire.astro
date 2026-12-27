@@ -1,0 +1,62 @@
+---
+import { accompaniments, repertoire, type Piece } from '../data/repertoire';
+
+const lastName = (name: string) => name.split(' ').at(-1)!;
+const byComposer = new Map<string, Piece[]>();
+for (const piece of repertoire) {
+  byComposer.set(piece.composer, [...(byComposer.get(piece.composer) ?? []), piece]);
+}
+const composers = [...byComposer].sort(
+  ([a], [b]) => lastName(a).localeCompare(lastName(b)) || a.localeCompare(b),
+);
+
+const unaccompanied = 'unaccompanied';
+const filters = ['all', ...accompaniments, unaccompanied];
+const keys = (piece: Piece) => (piece.with.length ? piece.with : [unaccompanied]).join(',');
+---
+
+<div id="filters" role="group" aria-label="Filter by accompaniment" class="flex flex-wrap gap-x-6" hidden>
+  {
+    filters.map((filter) => (
+      <button type="button" class="choice" data-filter={filter} aria-pressed={filter === 'all' ? 'true' : 'false'}>
+        <span class="inline-block first-letter:uppercase">{filter}</span>
+      </button>
+    ))
+  }
+</div>
+
+<div id="pieces" class="gap-x-10 [columns:3_280px]">
+  {
+    composers.map(([composer, pieces]) => (
+      <div class="break-inside-avoid border-t border-ink py-2.5">
+        <h3 class="font-semibold">{composer}</h3>
+        <ul>
+          {pieces.map((piece) => (
+            <li data-with={keys(piece)}>{piece.title}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('#filters')!;
+  const buttons = bar.querySelectorAll('button');
+  const groups = document.querySelectorAll<HTMLElement>('#pieces > div');
+
+  bar.hidden = false;
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter!;
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      groups.forEach((group) => {
+        const pieces = [...group.querySelectorAll('li')];
+        pieces.forEach((piece) => {
+          piece.hidden = filter !== 'all' && !piece.dataset.with!.split(',').includes(filter);
+        });
+        group.hidden = pieces.every((piece) => piece.hidden);
+      });
+    }),
+  );
+</script>

@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { videos } from '../data/videos';
+---
+
+<div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-x-8 gap-y-10">
+  {
+    videos.map((video, i) => (
+      <div class:list={['flex flex-col gap-3.5', i === 0 && 'col-span-full']}>
+        <div class:list={['relative overflow-hidden bg-ink', i === 0 ? 'aspect-video sm:aspect-[2/1]' : 'aspect-video']} data-frame={video.youtubeId}>
+          <Image src={video.poster} alt="" width={i === 0 ? 1400 : 854} class="h-full w-full object-cover" />
+        </div>
+        <a
+          href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
+          data-video={video.youtubeId}
+          data-title={video.title}
+          class="group flex items-baseline gap-3"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" class="flex-none fill-current group-hover:fill-accent">
+            <path d="M4 2 L16 9 L4 16 Z" />
+          </svg>
+          <span>
+            <span class:list={['font-display leading-[1.15] group-hover:underline', i === 0 ? 'text-[clamp(26px,3vw,40px)]' : 'text-[23px]']}>
+              {video.title}
+            </span>
+            <br />
+            {video.composer}
+            <br />
+            {video.note}
+          </span>
+        </a>
+      </div>
+    ))
+  }
+</div>
+
+<div
+  id="consent"
+  role="dialog"
+  aria-labelledby="consent-text"
+  class="fixed inset-x-0 bottom-0 z-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ink bg-paper-light px-[max(14px,3vw)] py-4 [&[hidden]]:hidden"
+  hidden
+>
+  <p id="consent-text" class="min-w-0 grow basis-80">
+    The videos are on YouTube. If you play them here, YouTube receives your IP address and may set cookies.
+  </p>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" class="button-solid" data-consent="yes">Allow videos</button>
+    <button type="button" class="button-line" data-consent="no">No thanks</button>
+  </div>
+</div>
+
+<script>
+  // Nothing is loaded from YouTube before the visitor agrees.
+  // Without JavaScript the links simply open YouTube.
+  const key = 'youtube-allowed';
+  const banner = document.querySelector<HTMLElement>('#consent')!;
+  const reset = document.querySelector<HTMLElement>('#video-reset');
+  let asked: HTMLAnchorElement | undefined;
+  let allowed = false;
+  try {
+    allowed = localStorage.getItem(key) === 'yes';
+  } catch {}
+
+  const setAllowed = (value: boolean) => {
+    allowed = value;
+    if (reset) reset.hidden = !value;
+    try {
+      if (value) localStorage.setItem(key, 'yes');
+      else localStorage.removeItem(key);
+    } catch {}
+  };
+  setAllowed(allowed);
+
+  const play = (link: HTMLAnchorElement) => {
+    const id = link.dataset.video!;
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    player.title = link.dataset.title!;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.className = 'absolute inset-0 h-full w-full';
+    const frame = document.querySelector(`[data-frame="${id}"]`)!;
+    frame.querySelector('iframe')?.remove();
+    frame.append(player);
+    frame.scrollIntoView({ block: 'center' });
+  };
+
+  const request = (link: HTMLAnchorElement) => {
+    if (allowed) return play(link);
+    asked = link;
+    banner.hidden = false;
+    banner.querySelector('button')!.focus();
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-video]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      request(link);
+    });
+    const frame = document.querySelector<HTMLElement>(`[data-frame="${link.dataset.video}"]`)!;
+    frame.style.cursor = 'pointer';
+    frame.addEventListener('click', () => request(link));
+  });
+
+  const answer = (yes: boolean) => {
+    banner.hidden = true;
+    setAllowed(yes);
+    if (yes && asked) play(asked);
+    else asked?.focus();
+  };
+  banner.querySelectorAll('button').forEach((button) =>
+    button.addEventListener('click', () => answer(button.dataset.consent === 'yes')),
+  );
+  banner.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') answer(false);
+  });
+
+  reset?.addEventListener('click', () => {
+    setAllowed(false);
+    document.querySelectorAll('[data-frame] iframe').forEach((player) => player.remove());
+  });
+</script>

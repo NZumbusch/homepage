@@ -4,20 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: "rgb(25 20 20 / <alpha-value>)",
-        light: "rgb(250 250 250 / <alpha-value>)",
-        music: {
-          "dim": "rgb(203 179 191 / <alpha-value>)",
-          "dim-alternate": "rgb(198 218 218 / <alpha-value>)",
-          "bright": "rgb(145 96 214 / <alpha-value>)"
-        }
+        paper: { DEFAULT: '#ebe1cb', light: '#f7f1e3' },
+        ink: '#1b1815',
+        accent: '#b3122f',
       },
       fontFamily: {
-        playfair: [ "Playfair Display", "serif" ],
-        rubik: [ "Rubik", "sans-serif" ],
-        mono: [ "Fira Code", "monospace" ]
-      }
-    }
+        display: ['Gloock', 'Georgia', 'serif'],
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 };

@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, type Post } from '../../data/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPosts();
+  // No posts with text yet: do not publish an empty blog page.
+  return posts.length ? paginate(posts, { pageSize: 8 }) : [];
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<Post> };
+const pageUrl = (n: number) => (n === 1 ? '/blog/' : `/blog/${n}/`);
+const format = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Layout title="Blog - Nathan Zumbusch" description="Posts by Nathan Zumbusch on software and music.">
+  <section class="section">
+    <h1 class="heading mb-9">Blog</h1>
+    {
+      page.data.map((post) => (
+        <article class="flex flex-wrap gap-x-[5vw] gap-y-3 border-t border-ink py-9">
+          <h2 class="min-w-0 grow-[2] basis-80 text-balance font-display text-[clamp(28px,3vw,42px)] leading-[1.12] tracking-[-0.01em]">
+            <a href={`/blog/${post.id}/`} class="hover:underline">{post.data.title}</a>
+          </h2>
+          <div class="flex min-w-0 grow-[3] basis-[340px] flex-col gap-3">
+            <time datetime={post.data.date.toISOString().slice(0, 10)} class="font-bold">{format(post.data.date)}</time>
+            <p class="max-w-[42em]">{post.data.summary}</p>
+          </div>
+        </article>
+      ))
+    }
+    {
+      page.lastPage > 1 && (
+        <nav aria-label="Blog pages" class="flex gap-4 border-t border-ink pt-4">
+          {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
+            <a href={pageUrl(n)} class="choice min-w-[28px]" aria-label={`Page ${n}`} aria-current={n === page.currentPage ? 'page' : undefined}>
+              {n}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </section>
+</Layout>

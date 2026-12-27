@@ -1,48 +1,63 @@
 ---
-import '../app.css';
-import { ClientRouter } from 'astro:transitions';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Score from '../components/Score.astro';
+import Work from '../components/Work.astro';
+import portrait from '../assets/portrait-profile.jpg';
+import quartet from '../assets/videos/les-trois-mousquetaires.jpg';
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nathan Zumbusch - Portfolio</title>
-    <meta name="description" content="Portfolio of Nathan Zumbusch - Computer Science, Classical Music, and Blog." />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <ClientRouter />
-</head>
-<body class="min-h-screen flex flex-col items-center justify-center p-8 bg-zinc-950 text-zinc-300 font-rubik selection:bg-music-bright/30">
-
-    <div class="max-w-4xl w-full text-center mb-16 animate-fade-in">
-        <h1 class="text-5xl md:text-7xl font-playfair font-light text-zinc-100 tracking-wide mb-4">Nathan Zumbusch</h1>
-        <p class="text-xl md:text-2xl text-zinc-400 font-light tracking-widest uppercase">Portfolio</p>
+<Layout
+  title="Nathan Zumbusch"
+  description="Nathan Zumbusch studies computer science in Konstanz and classical music in Lucerne. He writes software and plays the euphonium."
+>
+  <section class="flex flex-wrap items-stretch">
+    <div class="gutter flex grow-[3] basis-[340px] flex-col justify-between gap-10 py-[clamp(32px,4vw,64px)]">
+      <h1 class="font-display text-[clamp(50px,7.6vw,124px)] leading-[0.98] tracking-[-0.01em]">
+        I write software and play the euphonium.
+      </h1>
+      <div class="flex flex-col gap-6">
+        <p class="max-w-[32em] text-[clamp(18px,1.6vw,21px)]">
+          I study computer science in Konstanz and classical music in Lucerne. In summer 2026 I combined the two at
+          EPFL, building software for live piano improvisation.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/cv-nathan-zumbusch-english.pdf" class="button-solid">Download CV</a>
+          <a href="#work" class="button-line">See my work</a>
+        </div>
+      </div>
     </div>
+    <Image
+      src={portrait}
+      alt="Portrait of Nathan Zumbusch in profile with a euphonium"
+      widths={[600, 1000, 1500]}
+      sizes="(min-width: 700px) 45vw, 100vw"
+      loading="eager"
+      class="h-[clamp(440px,56vw,860px)] w-[340px] min-w-0 grow-[2] basis-[340px] object-cover object-[55%_0]"
+    />
+  </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
-        <!-- Computer Science -->
-        <a href="/computer-science" class="group relative flex flex-col items-center justify-center p-12 bg-zinc-900 border border-zinc-800 hover:border-blue-500/50 transition-all duration-500 rounded-lg overflow-hidden text-center">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <h2 class="text-2xl text-zinc-100 mb-4 z-10 group-hover:text-blue-400 transition-colors">Computer Science</h2>
-            <p class="text-zinc-400 text-center z-10 font-light">Software Engineering</p>
-        </a>
+  <section class="section">
+    <h2 class="heading mb-9">A piece for two voices</h2>
+    <Score />
+  </section>
 
-        <!-- Music -->
-        <a href="/music" class="group relative flex flex-col items-center justify-center p-12 bg-zinc-900 border border-zinc-800 hover:border-purple-500/50 transition-all duration-500 rounded-lg overflow-hidden text-center">
-            <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <h2 class="text-2xl text-zinc-100 mb-4 z-10 group-hover:text-purple-400 transition-colors">Classical Music</h2>
-            <p class="text-zinc-400 text-center z-10 font-light">Euphonium Performance</p>
-        </a>
+  <Work />
 
-        <!-- Blog 
-        <a href="/blog" class="group relative flex flex-col items-center justify-center p-12 bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 transition-all duration-500 rounded-lg overflow-hidden text-center">
-            <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <h2 class="text-2xl text-zinc-100 mb-4 z-10 group-hover:text-emerald-400 transition-colors">Blog</h2>
-            <p class="text-zinc-400 text-center z-10 font-light">My thoughts</p>
-        </a>
-        -->
+  <section class="section flex flex-wrap items-end gap-x-[5vw] gap-y-8">
+    <Image
+      src={quartet}
+      alt="Amabile Brass performing in front of a wind orchestra"
+      width={1400}
+      class="aspect-video w-[340px] min-w-0 grow-[3] basis-[340px] object-cover"
+    />
+    <div class="flex min-w-0 grow-[2] basis-[300px] flex-col items-start gap-5">
+      <h2 class="heading">Music</h2>
+      <p>
+        I study euphonium with Thomas Rüedi in Lucerne, perform as a soloist and play in Amabile Brass, a quartet of alto
+        horn, two euphoniums and tuba.
+      </p>
+      <a href="/music/" class="button-solid">Listen</a>
     </div>
-
-</body>
-</html>
+  </section>
+</Layout>

@@ -5,4 +5,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://nathanzumbusch.de',
   integrations: [tailwind(), sitemap()],
+  redirects: {
+    '/computer-science': '/#work',
+  },
 });
