@@ -5,6 +5,9 @@
 
 @import 'tailwindcss';
 
+/* As before Tailwind 4: hover styles also apply on touch screens. */
+@custom-variant hover (&:hover);
+
 @theme {
   --color-paper: #ebe1cb;
   --color-paper-light: #f7f1e3;
