@@ -1,6 +1,6 @@
 ---
 import '../app.css';
-import { getPosts, getWork } from '../data/posts';
+import { getPosts } from '../data/posts';
 
 type Props = {
   title: string;
@@ -16,9 +16,8 @@ const {
 
 const path = Astro.url.pathname;
 const hasPosts = (await getPosts()).length > 0;
-const hasWork = (await getWork()).length > 0;
 const links = [
-  ...(hasWork ? [{ label: 'Work', href: '/#work' }] : []),
+  { label: 'Work', href: '/#work' },
   { label: 'Music', href: '/music/' },
   ...(hasPosts ? [{ label: 'Blog', href: '/blog/' }] : []),
   { label: 'CV', href: '/cv-nathan-zumbusch-english.pdf' },
