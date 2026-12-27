@@ -48,22 +48,27 @@ const preview = new URL('/img/preview.jpg', Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="flex min-h-screen flex-col">
-    <header class="gutter flex flex-wrap justify-between gap-x-6 py-2.5">
-      <a href="/" class="flex min-h-[44px] items-center font-display text-[23px]">Nathan Zumbusch</a>
-      <nav aria-label="Main" class="flex gap-5 font-semibold sm:gap-6">
-        {
-          links.map(({ label, href }) => (
-            <a
-              href={href}
-              aria-current={href === path ? 'page' : undefined}
-              class="inline-flex min-h-[44px] items-center underline-offset-8 hover:underline aria-[current=page]:underline"
-            >
-              {label}
-            </a>
-          ))
-        }
-      </nav>
-    </header>
+    {/* On desktop the header and a page's first section fill the window together. */}
+    <div class:list={['flex flex-col', Astro.slots.has('hero') && 'min-[700px]:min-h-[max(504px,min(100svh,100vw))]']}>
+      <header class="gutter flex flex-wrap justify-between gap-x-6 py-2.5">
+        <a href="/" class="flex min-h-[44px] items-center font-display text-[23px]">Nathan Zumbusch</a>
+        <nav aria-label="Main" class="flex gap-5 font-semibold sm:gap-6">
+          {
+            links.map(({ label, href }) => (
+              <a
+                href={href}
+                aria-current={href === path ? 'page' : undefined}
+                class="inline-flex min-h-[44px] items-center underline-offset-8 hover:underline aria-[current=page]:underline"
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+
+      <slot name="hero" />
+    </div>
 
     <main class="grow">
       <slot />

@@ -11,7 +11,7 @@ import quartet from '../assets/videos/les-trois-mousquetaires.jpg';
   title="Nathan Zumbusch"
   description="Nathan Zumbusch studies computer science in Konstanz and classical music in Lucerne. He writes software and plays the euphonium."
 >
-  <section class="flex flex-wrap items-stretch">
+  <section slot="hero" class="flex grow flex-wrap items-stretch">
     <div class="gutter flex grow-[3] basis-[340px] flex-col justify-between gap-10 py-[clamp(32px,4vw,64px)] min-[700px]:py-[clamp(24px,min(4vw,4svh),64px)]">
       <h1 class="font-display text-[clamp(50px,7.6vw,124px)] leading-[0.98] tracking-[-0.01em] min-[700px]:text-[clamp(44px,min(7.6vw,11svh),124px)]">
         I write software and play the euphonium.
@@ -27,14 +27,16 @@ import quartet from '../assets/videos/les-trois-mousquetaires.jpg';
         </div>
       </div>
     </div>
-    <Image
-      src={portrait}
-      alt="Portrait of Nathan Zumbusch in profile with a euphonium"
-      widths={[600, 1000, 1500]}
-      sizes="(min-width: 700px) 45vw, 100vw"
-      loading="eager"
-      class="h-[clamp(440px,56vw,860px)] min-[700px]:h-[max(440px,min(100svh-56px,90vw))] w-[340px] min-w-0 grow-[2] basis-[340px] object-cover object-[55%_0]"
-    />
+    <div class="relative h-[clamp(440px,56vw,860px)] w-[340px] min-w-0 grow-[2] basis-[340px] min-[700px]:h-auto">
+      <Image
+        src={portrait}
+        alt="Portrait of Nathan Zumbusch in profile with a euphonium"
+        widths={[600, 1000, 1500]}
+        sizes="(min-width: 700px) 45vw, 100vw"
+        loading="eager"
+        class="absolute inset-0 h-full w-full object-cover object-[55%_0]"
+      />
+    </div>
   </section>
 
   <section class="section">
