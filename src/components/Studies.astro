@@ -1,50 +1,23 @@
 ---
-// The two studies trade places at the push of a button, like a voice exchange.
+const studies = [
+  ['Classical music', 'Lucerne'],
+  ['Computer science', 'Konstanz'],
+];
 ---
 
-<div class="text-[clamp(18px,1.6vw,21px)]">
-  <p>Studying</p>
-  <div class="flex items-center gap-5">
-    <ul id="studies" class="font-semibold">
-      <li>classical music in Lucerne</li>
-      <li>computer science in Konstanz</li>
-    </ul>
-    <button
-      id="swap"
-      type="button"
-      aria-label="Swap the two studies"
-      class="flex size-11 flex-none items-center justify-center rounded-full border border-ink transition-colors hover:bg-ink hover:text-paper [&[hidden]]:hidden"
-      hidden
-    >
-      <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5 fill-none stroke-current transition-transform duration-500 motion-reduce:transition-none" stroke-width="1.6">
-        <path d="M6 16V4M3 7l3-3 3 3M14 4v12M11 13l3 3 3-3" />
-      </svg>
-    </button>
-  </div>
+<div class="max-w-[30em]">
+  <p class="pb-2 text-[15px]">Studying</p>
+  <ul class="border-b border-ink">
+    {
+      studies.map(([subject, city]) => (
+        <li class="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-ink py-2.5">
+          <span class="font-display text-[clamp(22px,min(2.2vw,4svh),32px)] leading-tight">{subject}</span>{' '}
+          <span>
+            <span class="sr-only">in </span>
+            {city}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
 </div>
-
-<script>
-  const list = document.querySelector<HTMLElement>('#studies')!;
-  const button = document.querySelector<HTMLButtonElement>('#swap')!;
-  const icon = button.querySelector('svg')!;
-  let turns = 0;
-  button.hidden = false;
-
-  button.addEventListener('click', () => {
-    const items = [...list.children] as HTMLElement[];
-    const before = items.map((item) => item.offsetTop);
-    // The order on the page changes too, so screen readers hear what is shown.
-    list.append(items[0]);
-    icon.style.transform = `rotate(${++turns * 180}deg)`;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    items.forEach((item, i) => {
-      const from = before[i] - item.offsetTop;
-      // They pass each other on either side.
-      const side = from > 0 ? -12 : 12;
-      item.animate(
-        [{ transform: `translate(0, ${from}px)` }, { transform: `translate(${side}px, ${from / 2}px)` }, { transform: 'none' }],
-        { duration: 450, easing: 'ease-in-out' },
-      );
-    });
-  });
-</script>
