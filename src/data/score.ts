@@ -26,7 +26,7 @@ export const computerScience: Voice = {
   degree: { label: 'B.Sc. Computer Science, Konstanz', from: 2023.67, to: 2028.3, labelWidth: 246 },
   events: [
     { at: 2023.75, step: 5, title: 'ZHAW', detail: 'Web crawler' }, // C3
-    { at: 2025.87, step: 8, title: 'AIxChange', detail: 'Laureate' }, // G2
+    { at: 2025.87, step: 8, title: 'AIxChange', detail: '3rd place' }, // G2
   ],
 };
 
